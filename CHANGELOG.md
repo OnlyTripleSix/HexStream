@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.20
+
+- Integrate Xtra 2.61.0. Signed-in viewers with the default history service can load recent channel chat directly from Twitch. Keep a custom history service, clear the service URL, or turn history off under Chat settings.
+- Keep incoming chat readable when the recent history response contains messages already on screen. Preserve replies, badges, emotes and the configured message limits.
+- Add Sardinian and update Galician translations. HexStream-specific strings without a Sardinian translation appear in English.
+- Update the build tools and Android dependencies from Xtra. See the [upstream record](docs/upstream/SYNC.md) for original changes and credits.
+
 ## 1.0.0-beta.19
 
 - Add “How these modes work” beside the playback selector and inside both mode dialogs, with examples and a shortcut to the shared proxy list. Name Automatic as Streamlink and Standard as the original player.

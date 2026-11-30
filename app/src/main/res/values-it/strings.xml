@@ -557,4 +557,5 @@
     <string name="stopping_proxy">Stopping proxy</string>
     <string name="update_install_permission">Consenti a HexStream di installare gli aggiornamenti, poi torna e controlla di nuovo gli aggiornamenti.</string>
     <string name="update_install_failed">Installazione non completata. Riprova oppure scarica il file APK dalle versioni di HexStream su GitHub.</string>
+    <string name="use_gql_recent_messages">Load recent messages from Twitch when logged in</string>
 </resources>

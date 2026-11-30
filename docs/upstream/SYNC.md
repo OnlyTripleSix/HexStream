@@ -4,9 +4,9 @@ HexStream started from Xtra 2.60.7, commit [`a3cbb0325f3330573a6738f7d36a2c5b785
 
 ## Current integrated checkpoint
 
-The current HexStream version is **1.0.0-beta.19**, code **157**. It retains Automatic (Streamlink), adds mode/proxy help and fixes the misleading HTTP-tunnel status check. These are HexStream adaptations; the Xtra checkpoint is unchanged. See [playback](../PLAYBACK.md) and [verification](../VERIFICATION.md).
+HexStream **1.0.0-beta.20**, code **158**, incorporates Xtra **2.61.0**. See [chat settings](../SETTINGS.md) and [verification](../VERIFICATION.md).
 
-HexStream **1.0.0-beta.19** incorporates application changes through **Xtra 2.60.10**, commit [`0ab697de04799365f590f91e2dfbefc092c3ad5a`](https://github.com/crackededed/Xtra/commit/0ab697de04799365f590f91e2dfbefc092c3ad5a). HexStream keeps its own version, package and signing identity, explained settings and [credited ThystTV chat adaptation](THYST-CHAT.md), with the frameless transparent overlay, side selection and inline composer introduced in beta.6.
+HexStream keeps its own version, package and signing identity, explained settings and [credited ThystTV chat adaptation](THYST-CHAT.md), with the frameless transparent overlay, side selection and inline composer introduced in beta.6. Beta.19 added Automatic (Streamlink) mode and proxy help and corrected the HTTP-tunnel status label. See [playback](../PLAYBACK.md).
 
 Beta.11 adds HexStream's retained-tag ad detection, bounded playback URL proxy recovery, explicit direct-fallback choice and video-only pinch zoom. Upstream/master still matched the checkpoint above when checked; these are HexStream changes, not newly integrated Xtra patches. [Behavior and limits](../PLAYBACK.md).
 
@@ -15,6 +15,16 @@ Beta.10 keeps moderation in the live channel with direct message actions and in-
 The tested beta.8 channel tools are retained in this release. Preserve their independent notification list, optional foreground whisper lifecycle, owned web-history paging, encrypted per-account cache, exact-channel moderation checks, non-replayable writes and separate-browser-account notices during future merges. See [setup and limits](../CHANNEL-TOOLS.md).
 
 Beta.18 also fixes the Android 15 installer callback, requests install permission before downloading and retires unfinished installer sessions owned by HexStream. Beta.17 was a local verification candidate. The Xtra checkpoint is unchanged.
+
+## Xtra 2.61.0 integration
+
+| Original upstream commit and author | Change | HexStream adaptation |
+| --- | --- | --- |
+| [`7c3c43f5378b5e7518fbb68f5193b9ef5272ef1f`](https://github.com/crackededed/Xtra/commit/7c3c43f5378b5e7518fbb68f5193b9ef5272ef1f), **ninjum**, November 29, 2026 | Galician translation update | Apply translations by resource key, retaining HexStream branding and format arguments. |
+| [`1f4ebd35ef3ac8d0be079eb21cb3ed54dcc7f8a2`](https://github.com/crackededed/Xtra/commit/1f4ebd35ef3ac8d0be079eb21cb3ed54dcc7f8a2), **asereze**, November 29, 2026 | Sardinian translation | Make Sardu selectable in the app, retain supported resources, and use English for HexStream-only strings. Store listings are outside this distribution. |
+| [`0804ce1bf92c87f044e50a74657c54a24167036a`](https://github.com/crackededed/Xtra/commit/0804ce1bf92c87f044e50a74657c54a24167036a), **crackededed**, November 29, 2026 | Twitch recent channel chat and build/dependency updates | Use Twitch for signed-in history with the default service setting. Respect a custom or blank URL and the history limit, ignore stale account responses, and skip IDs already in chat. Retain the existing chat connection and overlay. |
+
+The dependency updates are AGP 9.5.3, Gradle 9.9.2, KSP 2.3.14, Conscrypt 2.10.0, Lifecycle 2.11.1 and Kotlin serialization 1.13.0.
 
 ## Xtra 2.60.10 integration
 

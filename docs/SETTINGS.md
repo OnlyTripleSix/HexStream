@@ -6,7 +6,11 @@ The main screen groups app/browsing controls, watching/listening, proxies, downl
 
 ## Automatic playback
 
-For everyday live watching with ExoPlayer, leave **Settings → Playback settings → Playback mode → Automatic (recommended)** selected. It handles proxy selection, marked-ad filtering and bounded reconnections. A short waiting message appears if only ad content is available. This global choice stays selected when switching accounts. The old individual proxy/video-swap controls are used by **Standard (advanced settings)**. HTTP/V2 routes remain editable in the global playback URL list; account-specific HTTP entries are also supported. [Details and limits](PLAYBACK.md).
+For everyday live watching with ExoPlayer, use **Settings → Playback → Playback mode → Automatic (Streamlink)**. It handles proxy selection, marked-ad filtering and bounded reconnections. A short waiting message appears if only ad content is available. The individual proxy and video-swap controls are used by **Standard (original player)**. Open **How these modes work → Open proxy list** to manage the shared endpoints. [Details and limits](PLAYBACK.md).
+
+## Recent chat messages
+
+In **Settings → Chat**, enable recent messages to catch up when joining a channel. **Load recent messages from Twitch when logged in** prefers Twitch when the active login has a Twitch chat history token and the default history service URL is selected. Turn that switch off to use the configured service, or enter your own URL to give it priority. Signed-out viewers use the configured service. A blank URL skips history, and the recent-message limit applies to both sources. If Twitch returns no history, live chat can still continue. To try the configured service instead, turn the Twitch history switch off and reopen the channel.
 
 ## Similar-looking controls that do different jobs
 

@@ -1,5 +1,11 @@
 # Verification and known limits
 
+## Recent chat and translations: 1.0.0-beta.20
+
+All **243 JVM tests across 38 suites** and **nine Python playback tests** passed. Three new JVM tests check when to use Twitch history, how to remove overlap with live chat, and how reply previews fit within the retained row limit. The Sardinian and Galician resources were checked for duplicate keys and compatible format arguments. Android lint reported zero errors and 25 reviewed warnings after adapting three Sardinian translations to HexStream's plural resources.
+
+The isolated Android fixtures, including the inventory of 235 explained settings, compiled. No test device was connected for this release, so those fixtures and signed-in Twitch history remain untested on a device. The signed APK was built locally and checked for the existing signing certificate, neutral filter defaults and the matching source revision.
+
 ## Playback help and proxy status: 1.0.0-beta.19
 
 New device fixtures cover opening the shared proxy list from help, preserving the selected mode, cancelling the selector, clear HTTP preset names/status, and recycling a proxy row without changing another entry. The extra help row brings the settings inventory to 234 explained rows. Mode help is available from Settings and the live-player selector; it states that Automatic is Streamlink and distinguishes its HTTP entries from Standard's URL presets. Help and labels are English, following the existing settings-help convention.

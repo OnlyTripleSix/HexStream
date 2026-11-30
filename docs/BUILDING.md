@@ -4,7 +4,7 @@
 
 Get the APK from [the official HexStream releases](https://github.com/OnlyTripleSix/HexStream/releases). Check its SHA-256 against the accompanying checksum file if you verify downloads. Android may ask you to allow installation from the browser/file manager you use.
 
-The current package is `com.github.andreyasadchy.xtra.prototype`. The inherited namespace and package are retained for compatibility with existing HexStream installations; the launcher name is HexStream. The current release is **1.0.0-beta.19**, version code **157**. See [playback and zoom](PLAYBACK.md) and [channel tools](CHANNEL-TOOLS.md) for instructions and limits. Do not uninstall an existing working installation merely to update it: a matching package/signature update preserves its app data.
+The current package is `com.github.andreyasadchy.xtra.prototype`. The inherited namespace and package are retained for compatibility with existing HexStream installations; the launcher name is HexStream. The current release is **1.0.0-beta.20**, version code **158**. See [playback and zoom](PLAYBACK.md) and [channel tools](CHANNEL-TOOLS.md) for instructions and limits. Do not uninstall an existing working installation merely to update it: a matching package/signature update preserves its app data.
 
 The published APK uses the existing HexStream signing certificate. Its SHA-256 certificate fingerprint is:
 
@@ -25,7 +25,7 @@ If an attempt fails, retry or use the APK from the official release page. The up
 - JDK **21**.
 - Python **3.11** for the bundled playback reader. Set `HEXSTREAM_BUILD_PYTHON` to its executable if needed. Chaquopy **17.2.0** resolves the pinned Streamlink **8.3.0**, lxml **5.3.0** and PyCryptodome **3.21.0** requirements during the build.
 - Android SDK platform **37**, build tools **37.0.0**, platform tools for device tests.
-- The included Gradle **9.8.2** wrapper; Android Gradle Plugin **9.5.0**.
+- The included Gradle **9.9.2** wrapper and Android Gradle Plugin **9.5.3**.
 - Network access for Gradle dependencies on the first build.
 
 Versions are pinned in [`libs.versions.toml`](../gradle/libs.versions.toml). Use Android Studio’s SDK settings or set `ANDROID_HOME`; a machine-local `local.properties` can also supply `sdk.dir`. Do not commit that file.

@@ -106,7 +106,7 @@ class SettingsHelpDeviceTest {
             check(screen)
             assertEquals(before, manager.sharedPreferences!!.all)
         }
-        assertEquals(234, count)
+        assertEquals(235, count)
     }
 
     @Test fun settingsScreensRenderWithFullSummaries() {

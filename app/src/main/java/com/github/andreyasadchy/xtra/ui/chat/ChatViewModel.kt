@@ -25,6 +25,7 @@ import com.github.andreyasadchy.xtra.model.chat.Poll
 import com.github.andreyasadchy.xtra.model.chat.Prediction
 import com.github.andreyasadchy.xtra.model.chat.Raid
 import com.github.andreyasadchy.xtra.model.chat.RecentEmote
+import com.github.andreyasadchy.xtra.model.chat.Reply
 import com.github.andreyasadchy.xtra.model.chat.RoomState
 import com.github.andreyasadchy.xtra.model.chat.STVBadge
 import com.github.andreyasadchy.xtra.model.chat.STVUser
@@ -50,6 +51,7 @@ import com.github.andreyasadchy.xtra.util.chat.STVEventApiUtils
 import com.github.andreyasadchy.xtra.util.chat.STVEventApiWebSocket
 import com.github.andreyasadchy.xtra.util.prefs
 import com.github.andreyasadchy.xtra.util.tokenPrefs
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
@@ -87,6 +89,7 @@ class ChatViewModel(
     private var chatReadWebSocket: ChatReadWebSocket? = null
     private var chatWriteWebSocket: ChatWriteWebSocket? = null
     private var chatReadJob: Job? = null
+    private var recentMessagesJob: Job? = null
     private var chatWriteJob: Job? = null
     private var eventSub: EventSubWebSocket? = null
     private var hermesWebSocket: HermesWebSocket? = null
@@ -160,7 +163,7 @@ class ChatViewModel(
     val autoCompleteList = mutableListOf<Any?>()
     private val chatters = ConcurrentHashMap<String, Chatter>()
 
-    fun startLive(networkLibrary: String?, recentMessagesUrl: String?, channelId: String?, channelLogin: String?, channelName: String?, streamId: String?) {
+    fun startLive(networkLibrary: String?, channelId: String?, channelLogin: String?, channelName: String?, streamId: String?) {
         if (chatReadIRCSocket == null && chatReadWebSocket == null && eventSub == null && channelLogin != null) {
             messageLimit = applicationContext.prefs().getInt(C.CHAT_LIMIT, 600)
             this.streamId = streamId
@@ -168,7 +171,7 @@ class ChatViewModel(
             addChatter(channelName)
             loadEmotes(channelId, channelLogin)
             if (applicationContext.prefs().getBoolean(C.CHAT_RECENT, true)) {
-                loadRecentMessages(networkLibrary, recentMessagesUrl, channelLogin)
+                loadRecentMessages(networkLibrary, channelId, channelLogin)
             }
             val isLoggedIn = !applicationContext.tokenPrefs().getString(C.USERNAME, null).isNullOrBlank() &&
                     (!TwitchApiHelper.getGQLHeaders(applicationContext, true)[C.HEADER_TOKEN].isNullOrBlank() ||
@@ -878,66 +881,140 @@ class ChatViewModel(
         loadEmotes(channelId, channelLogin)
     }
 
-    fun loadRecentMessages(networkLibrary: String?, recentMessagesUrl: String?, channelLogin: String) {
-        if (!recentMessagesUrl.isNullOrBlank()) {
-            viewModelScope.launch {
-                try {
-                    val list = mutableListOf<ChatMessage>()
-                    playerRepository.loadRecentMessages(networkLibrary, recentMessagesUrl, channelLogin, applicationContext.prefs().getInt(C.CHAT_RECENT_LIMIT, 100).toString()).messages.forEach { message ->
-                        val ircMessage = ChatUtils.parseIRCMessage(message)
-                        when (ircMessage.command) {
-                            "PRIVMSG" -> ChatUtils.parseChatMessage(ircMessage)
-                            "USERNOTICE" -> {
-                                if (applicationContext.prefs().getBoolean(C.CHAT_SHOW_USER_NOTICE, true)) {
-                                    ChatUtils.parseChatMessage(ircMessage)
-                                } else null
-                            }
-                            "CLEARMSG" -> {
-                                if (applicationContext.prefs().getBoolean(C.CHAT_SHOW_CLEAR_MSG, true)) {
-                                    val chatMessage = ChatUtils.parseClearMessage(ircMessage)
-                                    val deletedMessage = chatMessage.targetMsgId?.let { targetId ->
-                                        list.find { it.id == targetId }
+    fun loadRecentMessages(networkLibrary: String?, channelId: String?, channelLogin: String) {
+        recentMessagesJob?.cancel()
+        val prefs = applicationContext.prefs()
+        val accountId = applicationContext.tokenPrefs().getString(C.USER_ID, null)
+        val gqlHeaders = TwitchApiHelper.getGQLHeaders(applicationContext, true)
+        val service = prefs.getString(C.CHAT_RECENT_MESSAGES_URL, RecentChatHistory.DEFAULT_SERVICE)
+        val useTwitch = RecentChatHistory.useTwitch(
+            prefs.getBoolean(C.CHAT_USE_GQL_RECENT_MESSAGES, true),
+            !gqlHeaders[C.HEADER_TOKEN].isNullOrBlank(),
+            service,
+        )
+        val limit = prefs.getInt(C.CHAT_RECENT_LIMIT, 100).coerceAtLeast(1)
+        recentMessagesJob = viewModelScope.launch {
+            try {
+                val history = if (useTwitch) {
+                    val response = graphQLRepository.loadQueryUserRecentMessages(
+                        networkLibrary, gqlHeaders, channelId, channelLogin.takeIf { channelId.isNullOrBlank() },
+                    )
+                    if (prefs.getBoolean(C.ENABLE_INTEGRITY, false) &&
+                        response.errors?.any { it.message == C.FAILED_INTEGRITY_CHECK } == true
+                    ) {
+                        if (accountId == applicationContext.tokenPrefs().getString(C.USER_ID, null)) {
+                            integrity.emit("refresh")
+                        }
+                        return@launch
+                    }
+                    response.data?.user?.channel?.recentChatMessages.orEmpty().takeLast(limit).mapNotNull { message ->
+                        val content = message.content ?: return@mapNotNull null
+                        val chatMessage = StringBuilder()
+                        var totalBits: Int? = null
+                        val emotes = content.fragments?.mapNotNull { fragment ->
+                            fragment.text?.takeIf(String::isNotEmpty)?.let { text ->
+                                val bits = fragment.content?.onCheermoteToken?.bitsAmount
+                                if (bits != null) {
+                                    totalBits = totalBits?.plus(bits) ?: bits
+                                    null
+                                } else {
+                                    fragment.content?.onEmote?.id?.let { id ->
+                                        TwitchEmote(
+                                            id = id,
+                                            begin = chatMessage.codePointCount(0, chatMessage.length),
+                                            end = chatMessage.codePointCount(0, chatMessage.length) + text.codePointCount(0, text.length) - 1
+                                        )
                                     }
-                                    getClearMessage(chatMessage, deletedMessage, applicationContext.prefs().getString(C.UI_NAME_DISPLAY, "0"))
-                                } else null
+                                }.also { chatMessage.append(text) }
                             }
-                            "CLEARCHAT" -> {
-                                if (applicationContext.prefs().getBoolean(C.CHAT_SHOW_CLEAR_CHAT, true)) {
-                                    ChatUtils.parseClearChat(applicationContext, ircMessage)
-                                } else null
-                            }
-                            "NOTICE" -> ChatUtils.parseNotice(ircMessage)
-                            else -> null
-                        }?.let {
-                            if (it.reply?.message != null) {
-                                list.add(ChatMessage(
-                                    type = ChatMessage.REPLY_MESSAGE,
-                                    reply = it.reply,
-                                    replyParent = it,
-                                ))
-                            }
-                            list.add(it)
                         }
-                    }
-                    if (list.isNotEmpty()) {
-                        synchronized(chatMessages) {
-                            val left = messageLimit - chatMessages.size
-                            if (left > 0) {
-                                val items = list.takeLast(left)
-                                chatMessages.addAll(0, items)
-                                Pair(items, chatMessages.lastIndex)
+                        val badges = message.senderBadges?.mapNotNull {
+                            val setId = it.setID
+                            val version = it.version
+                            if (!setId.isNullOrBlank() && !version.isNullOrBlank()) {
+                                Badge(setId, version)
                             } else null
-                        }.let {
-                            if (it != null) {
-                                addMessages.emit(it)
-                            }
                         }
+                        ChatMessage(
+                            type = ChatMessage.USER_MESSAGE,
+                            id = message.id,
+                            userId = message.sender?.id,
+                            userLogin = message.sender?.login,
+                            userName = message.sender?.displayName,
+                            message = chatMessage.toString().ifBlank { content.text ?: return@mapNotNull null },
+                            color = message.senderChatColor,
+                            emotes = emotes,
+                            badges = badges,
+                            bits = totalBits,
+                            reply = message.threadParentMessage?.id?.let {
+                                Reply(
+                                    threadParentId = it,
+                                    userLogin = message.parentMessage?.sender?.login,
+                                    userName = message.parentMessage?.sender?.displayName,
+                                    message = message.parentMessage?.content?.text
+                                )
+                            },
+                            timestamp = message.sentAt?.toString()?.let {
+                                Instant.parseOrNull(it)?.toEpochMilliseconds()?.takeIf { ms -> ms > 0 }
+                            },
+                        )
                     }
-                } catch (e: Exception) {
-
+                } else if (!service.isNullOrBlank()) {
+                    loadServiceChatHistory(networkLibrary, service, channelLogin, limit)
+                } else {
+                    emptyList()
                 }
+                if (history.isEmpty() || accountId != applicationContext.tokenPrefs().getString(C.USER_ID, null)) {
+                    return@launch
+                }
+                val update = synchronized(chatMessages) {
+                    val rows = RecentChatHistory.rowsToPrepend(history, chatMessages, messageLimit)
+                    if (rows.isEmpty()) null else {
+                        chatMessages.addAll(0, rows)
+                        Pair(rows, chatMessages.lastIndex)
+                    }
+                }
+                if (update != null) addMessages.emit(update)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // History is optional. Keep the live connection running on failure.
             }
         }
+    }
+
+    private suspend fun loadServiceChatHistory(
+        networkLibrary: String?, service: String, channelLogin: String, limit: Int,
+    ): List<ChatMessage> {
+        val list = mutableListOf<ChatMessage>()
+        playerRepository.loadRecentMessages(networkLibrary, service, channelLogin, limit.toString()).messages.forEach { message ->
+            val ircMessage = ChatUtils.parseIRCMessage(message)
+            when (ircMessage.command) {
+                "PRIVMSG" -> ChatUtils.parseChatMessage(ircMessage)
+                "USERNOTICE" -> {
+                    if (applicationContext.prefs().getBoolean(C.CHAT_SHOW_USER_NOTICE, true)) {
+                        ChatUtils.parseChatMessage(ircMessage)
+                    } else null
+                }
+                "CLEARMSG" -> {
+                    if (applicationContext.prefs().getBoolean(C.CHAT_SHOW_CLEAR_MSG, true)) {
+                        val chatMessage = ChatUtils.parseClearMessage(ircMessage)
+                        val deletedMessage = chatMessage.targetMsgId?.let { targetId ->
+                            list.find { it.id == targetId }
+                        }
+                        getClearMessage(chatMessage, deletedMessage, applicationContext.prefs().getString(C.UI_NAME_DISPLAY, "0"))
+                    } else null
+                }
+                "CLEARCHAT" -> {
+                    if (applicationContext.prefs().getBoolean(C.CHAT_SHOW_CLEAR_CHAT, true)) {
+                        ChatUtils.parseClearChat(applicationContext, ircMessage)
+                    } else null
+                }
+                "NOTICE" -> ChatUtils.parseNotice(ircMessage)
+                else -> null
+            }?.let(list::add)
+        }
+        return list
     }
 
     fun checkTranslateAllMessages(id: String) {
@@ -1120,6 +1197,8 @@ class ChatViewModel(
     }
 
     fun stopLiveChat() {
+        recentMessagesJob?.cancel()
+        recentMessagesJob = null
         if (started) {
             started = false
             if (chatReadIRCSocket != null) {

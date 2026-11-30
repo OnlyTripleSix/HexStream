@@ -14,6 +14,8 @@ Beta.3 incorporates **crackededed’s Xtra 2.60.8 fixes**, through upstream comm
 
 Beta.7 incorporates **crackededed's Xtra 2.60.9 Helix timeout fix** and **LizenzFass78851's German translation improvements**, through [`0444de816e28de1654979a5a2a663b3fc51cb6a6`](https://github.com/crackededed/Xtra/commit/0444de816e28de1654979a5a2a663b3fc51cb6a6). Beta.9 adds **crackededed's Xtra 2.60.10 download-progress and stream-download fixes**, through [`0ab697de04799365f590f91e2dfbefc092c3ad5a`](https://github.com/crackededed/Xtra/commit/0ab697de04799365f590f91e2dfbefc092c3ad5a). Original commit links, authorship and HexStream's compatibility adjustments are preserved in the same synchronization record.
 
+Beta.20 incorporates Xtra 2.61.0, including **crackededed's recent chat history**, **asereze's Sardinian translation** and **ninjum's Galician updates**. The [upstream record](docs/upstream/SYNC.md#xtra-2610-integration) links the original commits.
+
 Xtra provides the app architecture and much of the player, Twitch integration, chat, emote support, browsing, VOD/clip handling, downloads, saved content, themes and settings. HexStream’s changes focus on category pagination, global content controls, saved-account switching, global proxy presets, live-delay tuning, gestures, points/reward handling, reliability and branding.
 
 ## Filtering inspiration: Unwanted Twitch

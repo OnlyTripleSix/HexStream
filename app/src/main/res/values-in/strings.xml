@@ -558,4 +558,5 @@
     <string name="stopping_proxy">Stopping proxy</string>
     <string name="update_install_permission">Izinkan HexStream memasang pembaruan, lalu kembali dan periksa pembaruan lagi.</string>
     <string name="update_install_failed">Pemasangan pembaruan belum selesai. Coba lagi atau unduh berkas APK dari rilis HexStream di GitHub.</string>
+    <string name="use_gql_recent_messages">Load recent messages from Twitch when logged in</string>
 </resources>
