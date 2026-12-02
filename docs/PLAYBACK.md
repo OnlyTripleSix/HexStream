@@ -59,6 +59,10 @@ The custom `LiveLoadControl` explicitly forwards the Media3 `LoadControl` contra
 
 Automatic enables Streamlink low-latency reading with a two-segment edge. Its progressive output does not expose Media3's native HLS live-offset/catch-up controls. Tap LIVE to reconnect to the available edge. Startup time and end-to-end live delay are different measurements.
 
+## Screen rotation
+
+Enable **Auto-rotate** in Android Quick Settings to use HexStream upside down in portrait while browsing, changing settings, or signing in. The fullscreen button still switches the player to landscape. Exiting fullscreen or minimizing the landscape player returns to Android's normal rotation behavior. In that mode, Android honors rotation lock. [Android activity orientation](https://developer.android.com/guide/topics/manifest/activity-element#screen).
+
 ## Gestures
 
 With the player controls hidden, vertical swipes in the left quarter adjust window brightness; swipes in the right quarter adjust media volume. Each control can be enabled separately. A 24 dp exclusion near the system edges and multi-touch handling reduce conflicts with navigation.

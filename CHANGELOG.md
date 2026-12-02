@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.21
+
+- Integrate Xtra 2.61.1's upside-down portrait support for browsing, settings, and sign-in when Android Auto-rotate is enabled.
+- Restore Android's normal rotation behavior after leaving fullscreen or minimizing a landscape stream.
+
 ## 1.0.0-beta.20
 
 - Integrate Xtra 2.61.0. Signed-in viewers with the default history service can load recent channel chat directly from Twitch. Keep a custom history service, clear the service URL, or turn history off under Chat settings.

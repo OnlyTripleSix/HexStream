@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "https://github.com/crackededed/Xtra.git",
   "branch": "master",
-  "integratedCommit": "0804ce1bf92c87f044e50a74657c54a24167036a",
-  "upstreamVersion": "2.61.0",
-  "hexStreamVersion": "1.0.0-beta.20",
-  "hexStreamVersionCode": 158
+  "integratedCommit": "aceb1efb021ccba6514122a1a6bc45063e8e83e0",
+  "upstreamVersion": "2.61.1",
+  "hexStreamVersion": "1.0.0-beta.21",
+  "hexStreamVersionCode": 159
 }

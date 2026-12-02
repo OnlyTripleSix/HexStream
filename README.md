@@ -20,13 +20,13 @@ The filtering workflow and compatible list format were inspired by **[Unwanted T
 
 ## Get HexStream
 
-Download the APK from [Releases](https://github.com/OnlyTripleSix/HexStream/releases). The current release is **1.0.0-beta.20**, built locally with Gradle and the Android SDK. Android 7.0 or newer is required. No GitHub Actions build is used.
+Download the APK from [Releases](https://github.com/OnlyTripleSix/HexStream/releases). The current release is **1.0.0-beta.21**, built locally with Gradle and the Android SDK. Android 7.0 or newer is required. No GitHub Actions build is used.
 
 **Open a stream. Watch the game.** Automatic is the default live playback mode: it selects enabled HTTP/V2 proxies, filters marked video ads, and reconnects for you. If only ad content is available, it waits for stream content. Standard keeps the original player and advanced controls. Neither mode can guarantee public-proxy uptime or identify every unmarked ad. Pinch with two fingers to zoom the video up to 400% without enlarging chat. [Playback, modes and zoom →](docs/PLAYBACK.md)
 
 Moderation lives in the channel’s chat. Tap a message for **Ban**, **Timeout**, or **Delete**. Use **Mod tools** for polls, chat modes and AutoMod. [Setup and permissions →](docs/CHANNEL-TOOLS.md)
 
-Beta.20 brings in Xtra 2.61.0's recent Twitch chat history, Sardinian translation and Galician updates. Fullscreen chat can sit transparently over the full-size game or beside it, on either side, with typing/replies/emotes. That work adapts [ThystTV by tzii and its contributors](https://github.com/tzii/ThystTV). [Settings guide →](docs/SETTINGS.md) · [What changed →](CHANGELOG.md)
+Beta.21 adds upside-down portrait rotation from Xtra 2.61.1. Fullscreen chat can sit transparently over the full-size game or beside it, on either side, with typing/replies/emotes. That work adapts [ThystTV by tzii and its contributors](https://github.com/tzii/ThystTV). [Settings guide →](docs/SETTINGS.md) · [What changed →](CHANGELOG.md)
 
 Fresh installations start with **empty filter lists**. Language restrictions and emoji blocking are off; you choose the rules. Upgrading preserves existing saved rules, accounts and proxy settings. See [installation and builds](docs/BUILDING.md) for signing and package details.
 

@@ -1,5 +1,11 @@
 # Verification and known limits
 
+## Reverse portrait: 1.0.0-beta.21
+
+All **243 JVM tests across 38 suites** and **nine Python playback tests** passed. Android lint reported zero errors and 28 reviewed warnings, including three platform notices that Android can override app orientation requests on some displays. The release APK's manifest was checked for Android's full rotation policy on the main, settings, and sign-in screens. The isolated test package includes a regression that checks those declarations through Android's package manager.
+
+No test device was connected, so the Android fixture compiled without running. To check behavior on a phone, enable Auto-rotate and turn it upside down while browsing, then check settings and sign-in. Enter fullscreen and exit it, then repeat by minimizing a landscape stream. Verify portrait returns and the app rotates normally afterward. Turn Auto-rotate off to verify that the app respects the system lock outside explicit fullscreen.
+
 ## Recent chat and translations: 1.0.0-beta.20
 
 All **243 JVM tests across 38 suites** and **nine Python playback tests** passed. Three new JVM tests check when to use Twitch history, how to remove overlap with live chat, and how reply previews fit within the retained row limit. The Sardinian and Galician resources were checked for duplicate keys and compatible format arguments. Android lint reported zero errors and 25 reviewed warnings after adapting three Sardinian translations to HexStream's plural resources.

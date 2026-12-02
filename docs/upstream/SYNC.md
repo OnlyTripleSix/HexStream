@@ -4,7 +4,7 @@ HexStream started from Xtra 2.60.7, commit [`a3cbb0325f3330573a6738f7d36a2c5b785
 
 ## Current integrated checkpoint
 
-HexStream **1.0.0-beta.20**, code **158**, incorporates Xtra **2.61.0**. See [chat settings](../SETTINGS.md) and [verification](../VERIFICATION.md).
+HexStream **1.0.0-beta.21**, code **159**, incorporates Xtra **2.61.1**. See [screen rotation](../PLAYBACK.md#screen-rotation) and [verification](../VERIFICATION.md).
 
 HexStream keeps its own version, package and signing identity, explained settings and [credited ThystTV chat adaptation](THYST-CHAT.md), with the frameless transparent overlay, side selection and inline composer introduced in beta.6. Beta.19 added Automatic (Streamlink) mode and proxy help and corrected the HTTP-tunnel status label. See [playback](../PLAYBACK.md).
 
@@ -15,6 +15,10 @@ Beta.10 keeps moderation in the live channel with direct message actions and in-
 The tested beta.8 channel tools are retained in this release. Preserve their independent notification list, optional foreground whisper lifecycle, owned web-history paging, encrypted per-account cache, exact-channel moderation checks, non-replayable writes and separate-browser-account notices during future merges. See [setup and limits](../CHANNEL-TOOLS.md).
 
 Beta.18 also fixes the Android 15 installer callback, requests install permission before downloading and retires unfinished installer sessions owned by HexStream. Beta.17 was a local verification candidate. The Xtra checkpoint is unchanged.
+
+## Xtra 2.61.1 integration
+
+[crackededed's December 1, 2026 rotation change](https://github.com/crackededed/Xtra/commit/aceb1efb021ccba6514122a1a6bc45063e8e83e0) adopts Android's `fullUser` orientation policy for browsing, settings, and sign-in. HexStream applies the same policy after exiting fullscreen or minimizing a landscape stream. This retains automatic rotation in all four directions when Android permits it and respects Android's rotation lock outside the player's explicit fullscreen mode.
 
 ## Xtra 2.61.0 integration
 
